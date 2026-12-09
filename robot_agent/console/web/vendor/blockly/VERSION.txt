@@ -1,0 +1,16 @@
+Blockly 13.5.1 (Google LLC, Apache-2.0)
+https://www.npmjs.com/package/blockly
+
+Fetched with `npm pack blockly@latest` inside .venv/delegate/blockly-pack
+(never installed into the repository) and unpacked from blockly-13.5.1.tgz.
+
+Copied for a browser build:
+  blockly_compressed.js      core + standard blocks + geras/zelos renderers
+  msg/zh-hans.js             Chinese UI strings
+  msg/en.js                  English UI strings
+  media/                     sounds and sprites used by the renderers
+  LICENSE                    Apache License 2.0
+Size on disk: ~803 KiB (20 files).
+
+The workbench loads blockly_compressed.js lazily, then the message file that
+matches the UI language, and injects the workspace with renderer "zelos".

@@ -1,0 +1,19 @@
+{
+  "format": "robot-agent-algo/1",
+  "id": "csrt-tracker",
+  "name": "CSRT Tracker",
+  "kind": "builtin",
+  "vendor": "robot-agent-demo",
+  "version": "1.0.0",
+  "license": "MIT",
+  "summary": {
+    "zh": "CSRT 短期跟踪与模板重检测",
+    "en": "CSRT short-term tracking with template re-detection"
+  },
+  "tags": ["vision", "tracking"],
+  "requires": ["cv2"],
+  "weights": null,
+  "entrypoint": "robot_agent/vision/tracker.py",
+  "runtime": "ready",
+  "icon": "icon.svg"
+}

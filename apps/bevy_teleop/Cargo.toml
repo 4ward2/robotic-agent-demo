@@ -1,0 +1,64 @@
+[package]
+name = "bevy_teleop"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Keep the feature set small: the default `3d`/`ui` meta-features also pull in
+# audio, gamepad (gilrs), glTF, picking and sysinfo, which are not needed here
+# and make the first compile heavy.
+bevy = { version = "0.18.1", default-features = false, features = [
+    "std",
+    "multi_threaded",
+    "bevy_asset",
+    "bevy_log",
+    "bevy_winit",
+    "bevy_window",
+    "bevy_camera",
+    "bevy_light",
+    "bevy_image",
+    "bevy_mesh",
+    "bevy_shader",
+    "bevy_color",
+    "bevy_render",
+    "bevy_core_pipeline",
+    "bevy_pbr",
+    "bevy_text",
+    "bevy_ui",
+    "bevy_ui_render",
+    "default_font",
+    "png",
+] }
+image = { version = "0.25", default-features = false, features = ["jpeg"] }
+serde_json = "1.0.154"
+
+# Debug build: keep compile memory low. Bevy's ECS/render stack is heavy enough
+# at opt-level 0; use `cargo build --release` for a smooth demo build.
+[profile.dev]
+opt-level = 0
+debug = 1
+
+# The per-pixel loops (IR stretch, RGB->RGBA, point cloud, key-photo signature)
+# live in this crate; optimize only it so the debug build stays smooth while the
+# large Bevy dependency tree is not rebuilt.
+[profile.dev.package.bevy_teleop]
+opt-level = 2
+
+# JPEG decoding runs on every colour frame; an unoptimised zune-jpeg takes about
+# 120 ms per 640x480 image and makes the whole feed lag. Optimise only the decode
+# path, not all of Bevy (that would rebuild the tree at opt-level 3).
+[profile.dev.package.image]
+opt-level = 3
+
+[profile.dev.package.zune-jpeg]
+opt-level = 3
+
+[profile.dev.package.zune-core]
+opt-level = 3
+
+# Colour conversion used by image's JPEG path.
+[profile.dev.package.moxcms]
+opt-level = 3
+
+[profile.dev.package.pxfm]
+opt-level = 3

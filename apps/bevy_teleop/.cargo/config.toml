@@ -1,0 +1,3 @@
+[build]
+# Two parallel rustc jobs keep peak memory reasonable on this machine.
+jobs = 2

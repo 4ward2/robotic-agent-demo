@@ -1,0 +1,8 @@
+{
+  "start_deg": [50, 30, 32, 59, 0, 0, 0],
+  "waypoints_deg": {
+    "pre_grasp": [53, 30, 32, 59, 0, 0, 0],
+    "start": [50, 30, 32, 59, 0, 0, 0]
+  },
+  "planes": {"tof_down": {"toward": "down", "coordinate_mm": 400}}
+}

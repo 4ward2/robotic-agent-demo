@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "blocks": [
+    {
+      "if": {"recognized": "red_can", "min_confidence": 0.8},
+      "then": [
+        {"until": {"near_object": "red_can", "mm": 30}, "do": [{"move": "forward", "mm": 5}], "max_steps": 10},
+        {"move": "down", "mm": 20}
+      ],
+      "else": [{"turn": "left", "deg": 10}]
+    }
+  ]
+}

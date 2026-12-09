@@ -1,0 +1,12 @@
+{
+  "name": "robot-agent-local",
+  "plugins": [
+    {
+      "name": "robot-agent",
+      "source": {
+        "source": "local",
+        "path": "./plugins/robot-agent"
+      }
+    }
+  ]
+}

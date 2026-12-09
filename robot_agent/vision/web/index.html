@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Object Memory · 物体记忆台</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">N</div>
+        <div class="brand-text">
+          <h1>Object Memory · 物体记忆台</h1>
+          <p>框选一次 · DINO 特征记忆 · 实时跟踪</p>
+        </div>
+      </div>
+      <nav class="suite-nav" aria-label="应用切换"><a href="http://127.0.0.1:8080/">Agent 控制台</a><a href="http://127.0.0.1:8090/">遥操作</a><a class="is-active" aria-current="page" href="/">视觉记忆</a></nav>
+      <div class="top-status">
+        <span id="camInfo" class="pill">camera</span>
+        <span id="fpsInfo" class="pill">0 FPS</span>
+        <span id="statePill" class="pill idle">待机</span>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="video-card">
+        <div class="video-wrap" id="videoWrap">
+          <img id="stream" src="/video" alt="camera stream">
+          <canvas id="overlay"></canvas>
+          <div id="videoHint" class="video-hint">点击右侧「框选登记」，然后在画面里拖一个框</div>
+          <div id="streamError" class="stream-error">视频流连接中…</div>
+        </div>
+        <div class="video-meta">
+          <div class="legend">
+            <span><i class="dot green"></i>跟踪良好</span>
+            <span><i class="dot orange"></i>分数偏低</span>
+            <span><i class="dot red"></i>丢失</span>
+          </div>
+          <button id="snapshotBtn" class="ghost small">保存截图</button>
+        </div>
+      </section>
+
+      <aside class="side">
+        <section class="panel">
+          <div class="panel-head">
+            <h2>登记物体</h2>
+            <span class="mini">1 shot</span>
+          </div>
+          <label class="field">
+            <span>名称</span>
+            <input id="nameInput" value="devboard" maxlength="40" placeholder="例如 devboard">
+          </label>
+
+          <label class="check">
+            <input id="autoTrack" type="checkbox" checked>
+            <span>登记后自动跟踪</span>
+          </label>
+          <label class="check">
+            <input id="autoIdentify" type="checkbox" checked>
+            <span>自动识别任意已记忆物体</span>
+          </label>
+          <button id="drawBtn" class="primary">框选登记</button>
+          <p class="hint" id="drawHint">点击后，在左侧画面里拖一个尽量贴合物体的框。</p>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>跟踪</h2>
+            <span id="trackState" class="mini">未跟踪</span>
+          </div>
+          <div class="score-row">
+            <div class="score-label">匹配分数</div>
+            <div class="score-value" id="scoreValue">—</div>
+          </div>
+          <div class="score-bar"><div id="scoreBar"></div></div>
+          <div class="score-breakdown">
+            <span>CLS <b id="clsScore">—</b></span>
+            <span>Patch <b id="patchScore">—</b></span>
+            <span>Color <b id="colorScore">—</b></span>
+            <span>Geo <b id="geoScore">—</b></span>
+            <span>BG <b id="negScore">—</b></span>
+            <span>趋势 <b id="trendValue">—</b></span>
+            <span title="GrabCut mask 面积的存在似然">存在 <b id="presenceValue">—</b></span>
+            <span title="当前物体 mask 的像素面积（3 帧中值 + EMA 平滑）">面积 <b id="areaValue">—</b></span>
+          </div>
+          <div class="button-row">
+            <button id="stopBtn" class="ghost" disabled>停止</button>
+            <button id="redetectBtn" class="ghost" disabled>重新检测</button>
+          </div>
+          <p class="hint" id="trackHint">在右下角物体列表里点「跟踪」开始。</p>
+        </section>
+
+        <section class="panel objects-panel">
+          <div class="panel-head">
+            <h2>物体记忆</h2>
+            <button id="clearBtn" class="text-btn">清空</button>
+          </div>
+          <div id="objectList" class="object-list">
+            <div class="empty">还没有记忆。框选一个物体开始。</div>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <span>DINOv3 ViT-S/16 · GrabCut fallback · SAM 2.1 weights ready</span>
+      <span id="errorText" class="error-text"></span>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

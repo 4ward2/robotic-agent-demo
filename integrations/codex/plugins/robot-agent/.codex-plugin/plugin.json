@@ -1,0 +1,37 @@
+{
+  "name": "robot-agent",
+  "version": "0.1.0",
+  "description": "Control an AgileX NERO or Piper robot arm through the local safety broker: live state, camera, recorded motions, joint moves and an arm-skill sidebar.",
+  "author": {
+    "name": "robotic-agent-demo contributors"
+  },
+  "license": "MIT",
+  "keywords": [
+    "robot arm",
+    "AgileX",
+    "NERO",
+    "Piper",
+    "MCP",
+    "robotics",
+    "safety"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Robot Agent / 机械臂 Agent",
+    "shortDescription": "Check, preview and run robot-arm motions safely",
+    "longDescription": "Connect Codex to a local AgileX NERO or Piper arm through the robot-agent broker. The panel shows live joint state and the camera, the arm-skill sidebar enables the NERO or Piper guide on demand, and every motion is previewed before it moves. Emergency stop never asks for approval.",
+    "developerName": "robotic-agent-demo contributors",
+    "category": "Productivity",
+    "capabilities": ["Interactive", "Read", "Write"],
+    "defaultPrompt": [
+      "查看机械臂状态并加载 NERO 技能 / Check the arm state and load the NERO arm skill",
+      "预览取料动作，确认后再执行 / Preview the pick motion, then execute it after I approve",
+      "打开 Piper 技能并列出可用动作 / Enable the Piper arm skill and list its motions"
+    ],
+    "brandColor": "#0F766E",
+    "composerIcon": "./assets/robot-agent.svg",
+    "logo": "./assets/robot-agent.svg",
+    "logoDark": "./assets/robot-agent.svg"
+  }
+}

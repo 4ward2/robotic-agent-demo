@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" role="img" aria-label="Robot arm">
+  <title>Robot Agent / 机械臂 Agent</title>
+  <style>
+    .arm-line { stroke: #0f766e; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+    .arm-joint { fill: #0f766e; }
+    @media (prefers-color-scheme: dark) {
+      .arm-line { stroke: #5eead4; }
+      .arm-joint { fill: #5eead4; }
+    }
+  </style>
+  <path class="arm-line" d="M10 52h16"/>
+  <path class="arm-line" d="M18 52V40l11-11"/>
+  <circle class="arm-joint" cx="18" cy="39" r="4.2"/>
+  <path class="arm-line" d="M29 29 42 16"/>
+  <circle class="arm-joint" cx="29" cy="29" r="4.2"/>
+  <path class="arm-line" d="M42 16V9"/>
+  <path class="arm-line" d="M36 9h12"/>
+  <path class="arm-line" d="M48 42V33l-6-6"/>
+  <path class="arm-line" d="M43 42h10"/>
+  <path class="arm-line" d="M48 42v6"/>
+  <path class="arm-line" d="m45.5 49 2.5 2.6 2.5-2.6"/>
+</svg>

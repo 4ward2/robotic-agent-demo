@@ -1,0 +1,6 @@
+three.js v0.187.0 (MIT)
+Vendored from the npm package three@0.187.0 via npm pack on 2026-06-13.
+three.module.min.js = build/three.module.js + build/three.core.js bundled and minified
+with esbuild (upstream no longer ships a prebuilt three.module.min.js in the npm package).
+GLTFLoader.js, OrbitControls.js, BufferGeometryUtils.js, SkeletonUtils.js copied from
+examples/jsm/ with their bare "three" / relative imports rewritten to the vendored module.

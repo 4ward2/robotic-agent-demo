@@ -1,0 +1,16 @@
+{
+  "default": "nero",
+  "notes": "Per-arm defaults injected by dual_arm_teleop.py when the flag is not given on the command line. CAN interface/channel default to RA_CAN_INTERFACE / RA_CAN_CHANNEL when omitted here.",
+  "nero": {
+    "firmware": "auto",
+    "signs": "-1,-1,-1,1,1,1",
+    "home": "0,0,0,0,0,0",
+    "rate": 50
+  },
+  "piper": {
+    "firmware": "v183",
+    "signs": "-1,-1,-1,1,-1,1",
+    "home": "upright",
+    "rate": 50
+  }
+}

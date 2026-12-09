@@ -1,0 +1,19 @@
+{
+  "format": "robot-agent-algo/1",
+  "id": "table-plane-fit",
+  "name": "Table Plane Fit",
+  "kind": "builtin",
+  "vendor": "robot-agent-demo",
+  "version": "1.0.0",
+  "license": "MIT",
+  "summary": {
+    "zh": "深度点云 RANSAC 拟合桌面平面并给出水平气泡",
+    "en": "RANSAC table-plane fit from depth with a bubble level readout"
+  },
+  "tags": ["calibration", "depth", "plane"],
+  "requires": ["numpy"],
+  "weights": null,
+  "entrypoint": "tools/plane_check.py",
+  "runtime": "ready",
+  "icon": "icon.svg"
+}

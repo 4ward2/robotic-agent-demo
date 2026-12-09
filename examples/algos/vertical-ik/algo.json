@@ -1,0 +1,19 @@
+{
+  "format": "robot-agent-algo/1",
+  "id": "vertical-ik",
+  "name": "Vertical IK",
+  "kind": "builtin",
+  "vendor": "robot-agent-demo",
+  "version": "1.0.0",
+  "license": "MIT",
+  "summary": {
+    "zh": "保持夹爪竖直的 J2/J4/J7 平面逆解",
+    "en": "Planar J2/J4/J7 IK that keeps the gripper vertical"
+  },
+  "tags": ["kinematics", "ik", "grasp"],
+  "requires": ["numpy"],
+  "weights": null,
+  "entrypoint": "tools/vertical_ik.py",
+  "runtime": "ready",
+  "icon": "icon.svg"
+}

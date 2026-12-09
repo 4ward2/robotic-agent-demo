@@ -1,0 +1,195 @@
+/* Codex desktop skin.
+ *
+ * Maps the --ra-* semantics onto the MCP Apps standard style variables that
+ * Codex passes in hostContext.styles.variables (--color-*, --font-*, --border-radius-*,
+ * --shadow-*).  The fallbacks are Codex's own default values, so the panel still
+ * looks right before the handshake or in a host that omits a variable.
+ */
+
+[data-ra-skin="codex"] {
+  --ra-bg: var(--color-background-primary, #ffffff);
+  --ra-surface: var(--color-background-primary, #ffffff);
+  --ra-surface-2: var(--color-background-tertiary, #f3f3f3);
+  --ra-text: var(--color-text-primary, #1a1c1f);
+  --ra-text-2: var(--color-text-secondary, color-mix(in oklab, #1a1c1f 65%, transparent));
+  --ra-text-3: var(--color-text-tertiary, color-mix(in oklab, #1a1c1f 50%, transparent));
+  --ra-border: var(--color-border-primary, color-mix(in oklab, #1a1c1f 8%, transparent));
+  --ra-border-strong: var(--color-border-secondary, color-mix(in oklab, #1a1c1f 12%, transparent));
+  --ra-accent: var(--color-ring-primary, #0169cc);
+  --ra-ring: var(--color-ring-primary, #0169cc);
+  --ra-success: var(--color-text-success, #00a240);
+  --ra-warning: var(--color-text-warning, #e25507);
+  --ra-danger: var(--color-text-danger, #e02e2a);
+  --ra-danger-bg: var(--color-background-danger, color-mix(in oklab, #e02e2a 12%, transparent));
+
+  --ra-radius-sm: var(--border-radius-sm, 6px);
+  --ra-radius-md: var(--border-radius-md, 8px);
+  --ra-radius-lg: var(--border-radius-lg, 10px);
+  --ra-radius-xl: 16px;
+
+  --ra-font-sans: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+  --ra-font-mono: var(--font-mono, ui-monospace, "SFMono-Regular", "SF Mono", menlo, consolas, "Liberation Mono", monospace);
+
+  --ra-text-xs: var(--font-text-xs-size, 11px);
+  --ra-text-sm: var(--font-text-sm-size, 12px);
+  --ra-text-base: var(--font-text-md-size, 14px);
+
+  --ra-shadow-card: var(--shadow-card, 0 4px 16px 0 #0000000d);
+}
+
+[data-ra-skin="codex"][data-theme="dark"] {
+  --ra-bg: var(--color-background-primary, #181818);
+  --ra-surface: var(--color-background-primary, #181818);
+  --ra-surface-2: var(--color-background-tertiary, #212121);
+  --ra-text: var(--color-text-primary, #dfdfdf);
+  --ra-text-2: var(--color-text-secondary, color-mix(in oklab, #dfdfdf 65%, transparent));
+  --ra-text-3: var(--color-text-tertiary, color-mix(in oklab, #ffffff 50%, transparent));
+  --ra-border: var(--color-border-primary, color-mix(in oklab, #ffffff 8%, transparent));
+  --ra-border-strong: var(--color-border-secondary, color-mix(in oklab, #ffffff 16%, transparent));
+  --ra-accent: var(--color-ring-primary, #0285ff);
+  --ra-ring: var(--color-ring-primary, #0285ff);
+  --ra-success: var(--color-text-success, #04b84c);
+  --ra-warning: var(--color-text-warning, #e25507);
+  --ra-danger: var(--color-text-danger, #e02e2a);
+  --ra-danger-bg: var(--color-background-danger, color-mix(in oklab, #e02e2a 18%, transparent));
+  --ra-shadow-card: var(--shadow-card, 0 4px 16px 0 #00000040);
+}
+
+/* Codex component metrics (14 px base, 10 px action radius, 16 px cards). */
+[data-ra-skin="codex"] .ra-panel,
+[data-ra-skin="codex"] .ra-card,
+[data-ra-skin="mcp"] .ra-panel,
+[data-ra-skin="mcp"] .ra-card,
+[data-ra-skin="web"] .ra-panel,
+[data-ra-skin="web"] .ra-card {
+  font-size: 14px;
+  line-height: 1.5;
+  text-transform: none;
+}
+
+[data-ra-skin="codex"] .ra-btn,
+[data-ra-skin="mcp"] .ra-btn,
+[data-ra-skin="web"] .ra-btn {
+  min-height: 28px;
+  padding: 4px 8px;
+  border-color: transparent;
+  border-radius: 10px;
+  background: color-mix(in oklab, var(--ra-text) 5%, transparent);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+[data-ra-skin="codex"] .ra-btn:hover,
+[data-ra-skin="mcp"] .ra-btn:hover,
+[data-ra-skin="web"] .ra-btn:hover {
+  background: color-mix(in oklab, var(--ra-text) 10%, transparent);
+}
+
+[data-ra-skin="codex"] .ra-btn-primary,
+[data-ra-skin="mcp"] .ra-btn-primary,
+[data-ra-skin="web"] .ra-btn-primary {
+  border-color: transparent;
+  background: var(--ra-text);
+  color: var(--ra-bg);
+  font-weight: 500;
+}
+
+[data-ra-skin="codex"] .ra-btn-primary:hover,
+[data-ra-skin="mcp"] .ra-btn-primary:hover,
+[data-ra-skin="web"] .ra-btn-primary:hover {
+  background: color-mix(in oklab, var(--ra-text) 88%, var(--ra-bg));
+}
+
+[data-ra-skin="codex"] .ra-btn-ghost,
+[data-ra-skin="mcp"] .ra-btn-ghost,
+[data-ra-skin="web"] .ra-btn-ghost {
+  background: transparent;
+  color: var(--ra-text-2);
+}
+
+[data-ra-skin="codex"] .ra-btn-danger,
+[data-ra-skin="mcp"] .ra-btn-danger,
+[data-ra-skin="web"] .ra-btn-danger {
+  background: var(--ra-danger);
+  color: #ffffff;
+  font-weight: 500;
+}
+
+[data-ra-skin="codex"] .ra-card,
+[data-ra-skin="mcp"] .ra-card,
+[data-ra-skin="web"] .ra-card {
+  border: 0.5px solid var(--ra-border);
+  border-radius: 16px;
+  box-shadow: var(--ra-shadow-card);
+}
+
+[data-ra-skin="codex"] .ra-card-head,
+[data-ra-skin="mcp"] .ra-card-head,
+[data-ra-skin="web"] .ra-card-head {
+  gap: 8px;
+}
+
+[data-ra-skin="codex"] .ra-title,
+[data-ra-skin="mcp"] .ra-title,
+[data-ra-skin="web"] .ra-title {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+[data-ra-skin="codex"] .ra-dot,
+[data-ra-skin="mcp"] .ra-dot,
+[data-ra-skin="web"] .ra-dot {
+  width: 6px;
+  height: 6px;
+}
+
+[data-ra-skin="codex"] .ra-segmented,
+[data-ra-skin="mcp"] .ra-segmented,
+[data-ra-skin="web"] .ra-segmented {
+  background: transparent;
+}
+
+[data-ra-skin="codex"] .ra-seg[aria-pressed="true"],
+[data-ra-skin="mcp"] .ra-seg[aria-pressed="true"],
+[data-ra-skin="web"] .ra-seg[aria-pressed="true"] {
+  background: color-mix(in oklab, var(--ra-text) 5%, transparent);
+}
+
+[data-ra-skin="codex"] .ra-kind,
+[data-ra-skin="codex"] .ra-status-label,
+[data-ra-skin="codex"] .ra-section-head,
+[data-ra-skin="mcp"] .ra-kind,
+[data-ra-skin="mcp"] .ra-status-label,
+[data-ra-skin="mcp"] .ra-section-head,
+[data-ra-skin="web"] .ra-kind,
+[data-ra-skin="web"] .ra-status-label,
+[data-ra-skin="web"] .ra-section-head {
+  text-transform: none;
+}
+
+/* Arm skills: the Extensions rhythm, using the host surface tokens. */
+[data-ra-skin="codex"] .ra-input,
+[data-ra-skin="mcp"] .ra-input,
+[data-ra-skin="web"] .ra-input {
+  border-radius: 6px;
+}
+
+[data-ra-skin="codex"] .ra-arm-row,
+[data-ra-skin="mcp"] .ra-arm-row,
+[data-ra-skin="web"] .ra-arm-row {
+  border-radius: 8px;
+}
+
+[data-ra-skin="codex"] .ra-arm-icon,
+[data-ra-skin="mcp"] .ra-arm-icon,
+[data-ra-skin="web"] .ra-arm-icon {
+  border: 0.5px solid var(--ra-border);
+  border-radius: 6px;
+  background: transparent;
+}
+
+[data-ra-skin="codex"] .ra-pill,
+[data-ra-skin="mcp"] .ra-pill,
+[data-ra-skin="web"] .ra-pill {
+  line-height: 17px;
+}

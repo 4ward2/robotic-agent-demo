@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "blocks": [
+    {"move": "forward", "mm": 20},
+    {"move": "left", "mm": 20},
+    {"move": "back", "mm": 20},
+    {"move": "right", "mm": 20},
+    {"turn": "left", "deg": 5},
+    {"turn": "right", "deg": 5}
+  ]
+}

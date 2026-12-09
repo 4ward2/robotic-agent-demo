@@ -1,0 +1,23 @@
+{
+  "format": "robot-agent-algo/1",
+  "id": "fastsam-s",
+  "name": "FastSAM-s",
+  "kind": "vision",
+  "vendor": "Ultralytics",
+  "version": "1.0.0",
+  "license": "AGPL-3.0",
+  "summary": {
+    "zh": "类别无关的候选框生成，用于搜索已记住的物体",
+    "en": "Class-agnostic box proposals for searching remembered objects"
+  },
+  "tags": ["vision", "proposals", "segmentation"],
+  "requires": ["ultralytics"],
+  "weights": {
+    "path": "FastSAM-s.pt",
+    "size_mb": 23,
+    "source": "https://github.com/ultralytics/ultralytics"
+  },
+  "entrypoint": "robot_agent/vision/proposals.py",
+  "runtime": "ready",
+  "icon": "icon.svg"
+}

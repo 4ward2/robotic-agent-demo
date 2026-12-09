@@ -1,0 +1,23 @@
+{
+  "format": "robot-agent-algo/1",
+  "id": "dinov3-vits16",
+  "name": "DINOv3 ViT-S/16",
+  "kind": "vision",
+  "vendor": "Meta",
+  "version": "1.0.0",
+  "license": "DINOv3 License",
+  "summary": {
+    "zh": "DINOv3 稠密特征，用于物体记忆的免训练匹配",
+    "en": "DINOv3 dense features for training-free object memory"
+  },
+  "tags": ["vision", "features", "object-memory", "dino"],
+  "requires": ["torch", "transformers"],
+  "weights": {
+    "path": "dinov3-vits16",
+    "size_mb": 82,
+    "source": "https://huggingface.co/facebook/dinov3-vits16-pretrain-lvd1689m"
+  },
+  "entrypoint": "robot_agent/vision/features.py",
+  "runtime": "ready",
+  "icon": "icon.svg"
+}

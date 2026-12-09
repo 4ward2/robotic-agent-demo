@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "blocks": [
+    {
+      "if": {"near_waypoint": "方位演示起点", "mm": 0.25},
+      "then": [
+        {"turn": "左", "deg": 3},
+        {
+          "until": {"near_waypoint": "方位演示起点", "mm": 0.25},
+          "do": [{"turn": "右", "deg": 1}],
+          "max_steps": 4
+        },
+        {"goto": "方位演示起点"}
+      ],
+      "else": []
+    }
+  ]
+}

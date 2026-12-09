@@ -1,0 +1,19 @@
+{
+  "format": "robot-agent-algo/1",
+  "id": "act",
+  "name": "ACT",
+  "kind": "policy",
+  "vendor": "Tony Zhao et al.",
+  "version": "unknown",
+  "license": "see upstream",
+  "summary": {
+    "zh": "模仿学习策略（ACT），拟经 LeRobot 接入",
+    "en": "Imitation-learning policy (ACT), to be connected via LeRobot"
+  },
+  "tags": ["policy", "imitation-learning", "lerobot", "vla"],
+  "requires": ["lerobot"],
+  "weights": null,
+  "entrypoint": null,
+  "runtime": "interface-only",
+  "icon": "icon.svg"
+}

@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
+  <title>VECTOR-7 // NERO 机械臂操控台</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/theme.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/suite.css" />
+  <link rel="stylesheet" href="css/screens.css" />
+</head>
+<body data-screen="play">
+  <svg class="svg-defs" aria-hidden="true">
+    <symbol id="i-gamepad" viewBox="0 0 24 24"><path d="M7 8h10a4 4 0 0 1 3.9 3.1l.9 4.2A2.5 2.5 0 0 1 19.3 18c-.9 0-1.7-.5-2.2-1.2L16 15H8l-1.1 1.8A2.6 2.6 0 0 1 4.7 18a2.5 2.5 0 0 1-2.5-2.7l.9-4.2A4 4 0 0 1 7 8Z"/><path d="M7.5 11v3M6 12.5h3M16.6 11.4h.1M18.2 13h.1"/></symbol>
+    <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="1.5"/><path d="M6 9h.1M9 9h.1M12 9h.1M15 9h.1M18 9h.1M6 12h.1M9 12h.1M12 12h.1M15 12h.1M18 12h.1M7 15h10"/></symbol>
+    <symbol id="i-mouse" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="5"/><path d="M12 2.5v6M7 9h10"/></symbol>
+    <symbol id="i-stick" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.5 20 6v5.5c0 5-3.4 8.3-8 10-4.6-1.7-8-5-8-10V6l8-3.5Z"/><path d="m8.5 12 2.3 2.3 4.7-5"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4.5 13H11l-1 9 9-12H13l1-8Z"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></symbol>
+    <symbol id="i-export" viewBox="0 0 24 24"><path d="M12 16V3M8 7l4-4 4 4M4 15v5h16v-5"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 5v5h5M5 9a8 8 0 1 0 2-3"/></symbol>
+    <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3 22 21H2L12 3Z"/><path d="M12 9v5M12 17.5v.1"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.5 1.5M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7L12.5 19"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7V5Z"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4h7v16H4V4ZM13 4h7v16h-7V4Z"/><path d="M4 8h7M13 8h7"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v13M7 11l5 5 5-5M4 20h16"/></symbol>
+  </svg>
+
+  <div id="app" class="app">
+    <canvas id="world" aria-label="机械臂三维态势"></canvas>
+    <div class="fx-grid" aria-hidden="true"></div>
+    <div class="fx-vignette" aria-hidden="true"></div>
+    <div class="fx-scan" aria-hidden="true"></div>
+
+    <!-- ============================ PLAY HUD ============================ -->
+    <header class="topbar" data-hud>
+      <div class="brand-block">
+        <div class="brand-mark"><span>V7</span><i></i></div>
+        <div class="brand-copy">
+          <div class="brand-name">VECTOR<span>//</span>7</div>
+          <div class="brand-sub">NERO REMOTE MANIPULATOR</div>
+        </div>
+      </div>
+
+      <nav class="suite-nav is-compact" aria-label="应用切换"><a href="http://127.0.0.1:8080/">Agent 控制台</a><a class="is-active" aria-current="page" href="/">遥操作</a><a href="http://127.0.0.1:8000/">视觉记忆</a></nav>
+
+      <nav class="mode-nav" aria-label="主导航">
+        <button class="mode-tab is-active" data-screen-nav="play"><b>01</b><span>操控</span><em>PLAY</em></button>
+        <button class="mode-tab" data-screen-nav="mapping"><b>02</b><span>映射</span><em>MAP</em></button>
+        <button class="mode-tab" data-screen-nav="tutorial"><b>03</b><span>训练</span><em>TRAIN</em></button>
+      </nav>
+
+      <div class="sys-block">
+        <div class="link-chip" id="link-chip"><i></i><span id="link-label">SIM LINK</span></div>
+        <div class="clock" id="clock">--:--:--</div>
+        <button class="icon-btn" id="btn-help" title="按键说明 (F1)" aria-label="帮助">
+          <svg><use href="#i-book"/></svg>
+        </button>
+        <button class="icon-btn" id="btn-sound" title="声音开关" aria-label="声音开关">
+          <svg><use href="#i-bolt"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <aside class="rail rail-left" data-hud>
+      <section class="panel mission-panel">
+        <div class="panel-head">
+          <span class="eyebrow">DIRECTIVE / 任务</span>
+          <span class="tag tag-amber" id="mission-tag">待校准</span>
+        </div>
+        <h2 id="mission-title">控制链路校准</h2>
+        <p class="mission-desc" id="mission-desc">连接手柄后自动读取按键布局，按引导完成一次全设备训练。</p>
+        <div class="meter slim"><i id="mission-fill" style="width:0%"></i></div>
+        <div class="mission-meta"><span id="mission-step">等待操作员</span><b id="mission-pct">0%</b></div>
+      </section>
+
+      <section class="panel joint-panel">
+        <div class="panel-head">
+          <span class="eyebrow">ARM TELEMETRY</span>
+          <span class="tag" id="arm-state-tag">SIM</span>
+        </div>
+        <div class="joint-list" id="joint-list"></div>
+        <div class="joint-foot">
+          <span>LIMIT GUARD</span><b class="ok" id="limit-guard">ONLINE</b>
+          <span class="dot-sep"></span>
+          <span>TRACK</span><b id="track-err">0.0°</b>
+        </div>
+      </section>
+
+      <section class="panel input-panel">
+        <div class="panel-head">
+          <span class="eyebrow">INPUT MATRIX</span>
+          <span class="tag tag-cyan">4 DEV</span>
+        </div>
+        <div class="device-mini-list" id="device-mini-list"></div>
+        <div class="scope">
+          <div class="scope-head"><span>LIVE SIGNAL</span><b id="last-input-label">STANDBY</b></div>
+          <div class="scope-bars" id="scope-bars"></div>
+        </div>
+      </section>
+    </aside>
+
+    <aside class="rail rail-right" data-hud>
+      <section class="panel pose-panel">
+        <div class="panel-head">
+          <span class="eyebrow">TCP / LINK7</span>
+          <span class="tag tag-cyan">LIVE</span>
+        </div>
+        <div class="pose-grid">
+          <span>X</span><b id="pose-x">--</b><span>mm</span>
+          <span>Y</span><b id="pose-y">--</b><span>mm</span>
+          <span>Z</span><b id="pose-z">--</b><span>mm</span>
+        </div>
+        <div class="pose-sub">
+          <span>RX <b id="pose-rx">--</b></span>
+          <span>RY <b id="pose-ry">--</b></span>
+          <span>RZ <b id="pose-rz">--</b></span>
+        </div>
+        <div class="mini-meter"><span>目标偏差</span><div class="meter slim"><i id="tcp-error-fill" style="width:0%"></i></div><b id="tcp-error">0.0 mm</b></div>
+      </section>
+
+      <section class="panel tool-panel">
+        <div class="panel-head">
+          <span class="eyebrow">END EFFECTOR</span>
+          <span class="tag" id="grip-tag">OPEN</span>
+        </div>
+        <div class="grip-row">
+          <div class="grip-icon" id="grip-icon"><i></i><i></i></div>
+          <div class="grip-copy">
+            <b id="grip-value">70.0 mm</b>
+            <span>PARALLEL JAW / 1.0 N</span>
+          </div>
+          <div class="meter vertical"><i id="grip-fill" style="height:100%"></i></div>
+        </div>
+        <div class="tool-foot">
+          <span>FORCE</span><b id="grip-force">0.0 N</b>
+          <span>MODE</span><b id="grip-mode">WIDTH</b>
+        </div>
+      </section>
+
+      <section class="panel system-panel">
+        <div class="panel-head">
+          <span class="eyebrow">SYSTEM HEALTH</span>
+          <span class="tag tag-lime">NOMINAL</span>
+        </div>
+        <div class="health-grid">
+          <div><span>LINK</span><b id="health-link">12 ms</b></div>
+          <div><span>LOOP</span><b id="health-loop">60 Hz</b></div>
+          <div><span>BUS</span><b id="health-bus">23.9 V</b></div>
+          <div><span>TEMP</span><b id="health-temp">38 °C</b></div>
+        </div>
+      </section>
+
+      <section class="panel event-panel">
+        <div class="panel-head">
+          <span class="eyebrow">OPERATION FEED</span>
+          <span class="tag">LOG</span>
+        </div>
+        <ul class="event-list" id="event-list"></ul>
+        <div class="safety-chain">
+          <span>SAFETY CHAIN</span>
+          <div><i></i>安全杆互锁</div>
+          <div><i></i>关节限位</div>
+          <div><i></i>软件急停</div>
+        </div>
+      </section>
+    </aside>
+
+    <div class="scene-label scene-mode" data-hud>
+      <span class="eyebrow">CONTROL SPACE</span>
+      <div><b>JOINT</b><em>MANUAL</em></div>
+      <span class="scene-mode-sub">7-AXIS / VELOCITY</span>
+    </div>
+
+    <div class="scene-label scene-view" data-hud>
+      <span>拖拽旋转</span><i>/</i><span>滚轮缩放</span><i>/</i><span>R 复位</span>
+    </div>
+
+    <div class="axis-legend" data-hud aria-hidden="true">
+      <span class="ax-x">X</span><span class="ax-y">Y</span><span class="ax-z">Z</span>
+    </div>
+
+    <footer class="bottom-dock" data-hud>
+      <div class="dock-left">
+        <div class="speed-block">
+          <span class="eyebrow">SPEED</span>
+          <div class="gear-row" id="gear-row">
+            <button data-gear="1">1</button><button data-gear="2">2</button><button data-gear="3">3</button><button data-gear="4">4</button><button data-gear="5">5</button>
+          </div>
+          <b id="speed-value">35%</b>
+        </div>
+        <div class="safety-block">
+          <span class="eyebrow" id="motion-gate-label">DEADMAN</span>
+          <div class="safety-state" id="deadman-state"><i></i><b>SAFE</b></div>
+          <span class="safety-sub" id="armed-by">LB / 空格</span>
+        </div>
+      </div>
+
+      <div class="hint-bar" id="hint-bar"></div>
+
+      <div class="dock-right">
+        <button class="dock-btn" id="btn-vc-toggle" title="显示/隐藏虚拟手柄 (V)">
+          <svg><use href="#i-gamepad"/></svg><span>虚拟手柄</span><kbd>V</kbd>
+        </button>
+        <button class="dock-btn danger" id="btn-estop" title="急停 (长按 Delete / Guide)">
+          <svg><use href="#i-warn"/></svg><span>急停</span>
+        </button>
+      </div>
+    </footer>
+
+    <div class="vc-mini" id="vc-mini" data-hud aria-label="虚拟手柄"></div>
+
+    <!-- ============================ TUTORIAL LAYER ============================ -->
+    <section id="screen-tutorial" class="tutorial-layer" hidden>
+      <header class="tutorial-head">
+        <button class="back-btn" id="tutorial-back"><svg><use href="#i-back"/></svg><span>退出训练</span></button>
+        <div class="tutorial-title"><span class="eyebrow">INTERACTIVE CALIBRATION</span><h2>操作员训练程序</h2></div>
+        <div class="tutorial-progress">
+          <div class="tutorial-progress-meta"><span id="tut-step-label">01 / 15</span><b id="tut-track-label">全设备</b></div>
+          <div class="progress-segments" id="tut-progress"></div>
+        </div>
+        <button class="btn ghost" id="tutorial-skip">跳过训练</button>
+      </header>
+
+      <div class="tutorial-stage">
+        <div class="tutorial-coach" id="tutorial-coach">
+          <div class="coach-top">
+            <span class="device-badge" id="tut-device-badge"><svg><use href="#i-gamepad"/></svg><span>手柄</span></span>
+            <span class="coach-count" id="tut-coach-count">STEP 01</span>
+          </div>
+          <div class="coach-glyph" id="tut-glyph" aria-hidden="true">
+            <div class="glyph-ring"></div>
+            <div class="glyph-core"></div>
+          </div>
+          <h3 id="tut-title">推动左摇杆向前</h3>
+          <p id="tut-detail">让屏幕上的虚拟摇杆动起来。持续 0.4 秒即可确认。</p>
+          <div class="coach-map">
+            <span>映射动作</span><b id="tut-mapping">J2 肩部</b>
+            <span>输入</span><b id="tut-input">左摇杆 ↑</b>
+          </div>
+          <div class="live-meter"><i id="tut-live-fill"></i><span id="tut-live-text">等待输入</span></div>
+          <div class="coach-actions">
+            <button class="btn ghost sm" id="tut-skip-step">跳过此步</button>
+            <button class="btn ghost sm" id="tut-prev">上一步</button>
+            <button class="btn amber sm" id="tut-next" hidden>下一步</button>
+          </div>
+          <div class="coach-tip" id="tut-tip"><kbd>Esc</kbd> 随时退出训练</div>
+        </div>
+
+        <div class="tutorial-devices">
+          <div class="device-rig gamepad-rig" id="vc-tutorial"></div>
+          <div class="device-rig keyboard-rig" id="kb-rig">
+            <div class="rig-head"><span>KEYBOARD</span><b>WASD / SPACE</b></div>
+            <div class="key-grid" id="key-grid"></div>
+          </div>
+          <div class="device-rig mouse-rig" id="mouse-rig">
+            <div class="rig-head"><span>MOUSE</span><b>MOVE / RMB</b></div>
+            <div class="mouse-body" id="mouse-body">
+              <i class="mouse-l"></i><i class="mouse-r"></i><i class="mouse-wheel"></i>
+              <span class="mouse-dot" id="mouse-dot"></span>
+            </div>
+            <div class="mouse-axis"><span>ΔX <b id="mouse-dx">0</b></span><span>ΔY <b id="mouse-dy">0</b></span></div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="tutorial-foot">
+        <span><i class="pulse-dot"></i>实时输入已接入</span>
+        <span>完成所有步骤后解锁自由操控</span>
+        <span id="tut-total-time">00:00</span>
+      </footer>
+    </section>
+
+    <!-- ============================ MAPPING SCREEN ============================ -->
+    <section id="screen-mapping" class="mapping-screen" hidden>
+      <header class="mapping-head">
+        <button class="back-btn" id="mapping-back"><svg><use href="#i-back"/></svg><span>返回操控</span></button>
+        <div class="mapping-title">
+          <span class="eyebrow">CONTROL MATRIX / INPUT AUTHORITY</span>
+          <h1>控制映射</h1>
+        </div>
+        <div class="mapping-head-actions">
+          <span class="autosave" id="autosave">● 已自动保存</span>
+          <button class="btn ghost sm" id="map-export"><svg><use href="#i-export"/></svg>导出</button>
+          <button class="btn ghost sm" id="map-import"><svg><use href="#i-download"/></svg>导入</button>
+          <button class="btn amber sm" id="map-autoplan"><svg><use href="#i-bolt"/></svg>自动规划</button>
+        </div>
+      </header>
+
+      <div class="mapping-grid">
+        <aside class="map-side">
+          <div class="side-title"><span>01</span>设备 / DEVICES</div>
+          <div class="device-list" id="map-device-list"></div>
+          <button class="scan-btn" id="map-scan">
+            <span class="scan-icon"><svg><use href="#i-stick"/></svg></span>
+            <span><b>预读取控制器</b><em>读取按键布局、轴与扳机</em></span>
+            <i>→</i>
+          </button>
+
+          <div class="side-title mt"><span>02</span>方案 / PLAN</div>
+          <div class="plan-card" id="plan-card">
+            <b id="plan-name">XBOX / BALANCED</b>
+            <p id="plan-desc">安全优先：肩键作安全杆，摇杆连续轴，扳机控制腕部。</p>
+            <div class="plan-stats"><span><b id="plan-count">0</b> 绑定</span><span><b id="plan-conflicts">0</b> 冲突</span></div>
+          </div>
+
+          <div class="safety-note">
+            <svg><use href="#i-shield"/></svg>
+            <p>安全动作（安全杆 / 急停）也可以重映射，但会弹出二次确认。真实机械臂仍由后端执行限位与急停。</p>
+          </div>
+        </aside>
+
+        <main class="map-main">
+          <div class="map-toolbar">
+            <div class="filter-tabs" id="map-filters">
+              <button class="is-active" data-filter="all">全部</button>
+              <button data-filter="joint">关节</button>
+              <button data-filter="tool">末端</button>
+              <button data-filter="safety">安全</button>
+              <button data-filter="system">系统</button>
+            </div>
+            <label class="search-box">
+              <svg><use href="#i-target"/></svg>
+              <input id="map-search" type="search" placeholder="搜索动作 / Search action" spellcheck="false" />
+            </label>
+          </div>
+          <div class="action-groups" id="action-groups"></div>
+          <div class="map-empty" id="map-empty" hidden>没有匹配的动作。</div>
+        </main>
+
+        <aside class="map-monitor">
+          <div class="side-title"><span>03</span>信号 / LIVE INPUT</div>
+          <div class="monitor-device" id="monitor-device">
+            <span class="signal-dot"></span>
+            <b>等待设备</b>
+            <em>任意输入会在这里点亮</em>
+          </div>
+          <div class="axis-monitor" id="axis-monitor"></div>
+          <div class="button-monitor" id="button-monitor"></div>
+          <div class="monitor-title"><span>EVENT STREAM</span><b id="monitor-rate">0 Hz</b></div>
+          <div class="monitor-log" id="monitor-log"></div>
+          <div class="monitor-foot">
+            <span>原始信号只用于检测，不直接驱动关节。</span>
+          </div>
+        </aside>
+      </div>
+
+      <footer class="mapping-foot">
+        <span><kbd>↑↓</kbd> 选择动作 <kbd>A</kbd> 改键 <kbd>B</kbd> 返回 <kbd>Esc</kbd> 关闭</span>
+        <span class="map-version" id="map-version">PROFILE V1 · 0 BINDINGS</span>
+        <button class="btn ghost sm" id="map-reset"><svg><use href="#i-reset"/></svg>恢复默认</button>
+      </footer>
+
+      <div class="capture-layer" id="capture-layer" hidden>
+        <div class="capture-card">
+          <div class="capture-scan"></div>
+          <span class="eyebrow">LEARNING INPUT / 捕获输入</span>
+          <h2 id="capture-action">J2 / 肩部</h2>
+          <p id="capture-hint">按下任意键、扳机，或推动摇杆；鼠标轴请点下方按钮。</p>
+          <div class="capture-live" id="capture-live">
+            <span>STANDBY</span>
+            <div class="capture-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="capture-progress"><i id="capture-progress"></i></div>
+          <div class="capture-actions">
+            <button class="btn ghost sm" data-capture-mouse="dx" data-capture-ignore>绑定鼠标 X</button>
+            <button class="btn ghost sm" data-capture-mouse="dy" data-capture-ignore>绑定鼠标 Y</button>
+            <button class="btn ghost sm" id="capture-cancel" data-capture-ignore>取消 <kbd>Esc</kbd></button>
+          </div>
+          <small>滚轮可直接绑定；鼠标轴请点上方按钮；按 Esc 取消。</small>
+        </div>
+      </div>
+
+      <div class="modal-layer" id="conflict-modal" hidden>
+        <div class="modal-card">
+          <span class="eyebrow">INPUT CONFLICT / 输入冲突</span>
+          <h3>这个输入已经分配给其他动作</h3>
+          <div class="conflict-line" id="conflict-line">LB → 安全杆</div>
+          <p>继续会解除旧绑定，并把此输入交给新动作。是否替换？</p>
+          <div class="modal-actions">
+            <button class="btn ghost" id="conflict-cancel">取消</button>
+            <button class="btn amber" id="conflict-confirm">替换绑定</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ SHARED MODALS ============================ -->
+    <div class="modal-layer" id="welcome-modal" hidden>
+      <div class="welcome-card">
+        <div class="welcome-visual">
+          <span class="eyebrow">SYSTEM READY</span>
+          <div class="welcome-number">07</div>
+          <div class="welcome-axis"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <span class="welcome-sub">AXIS / ONLINE</span>
+        </div>
+        <div class="welcome-copy">
+          <span class="eyebrow">VECTOR-7 / OPERATOR ONBOARDING</span>
+          <h2>接管这台七轴机械臂</h2>
+          <p>手柄、键盘、鼠标、虚拟摇杆都可以成为控制端。先完成 90 秒互动校准，把每一个输入映射到你的肌肉记忆。</p>
+          <div class="welcome-features">
+            <span><b>01</b>手柄按键预读取</span>
+            <span><b>02</b>任意输入重映射</span>
+            <span><b>03</b>实时虚拟按键反馈</span>
+          </div>
+          <div class="welcome-actions">
+            <button class="btn amber" id="welcome-start"><svg><use href="#i-play"/></svg>开始互动训练</button>
+            <button class="btn ghost" id="welcome-skip">直接进入操控</button>
+          </div>
+          <small>没有手柄？可先用键盘 / 鼠标 / 屏幕虚拟摇杆完成训练。</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-layer" id="help-modal" hidden>
+      <div class="modal-card help-card">
+        <div class="modal-head">
+          <div><span class="eyebrow">FIELD MANUAL / 操作手册</span><h3>按键与安全说明</h3></div>
+          <button class="icon-btn" id="help-close"><svg><use href="#i-close"/></svg></button>
+        </div>
+        <div class="help-grid" id="help-grid"></div>
+        <div class="modal-actions">
+          <button class="btn amber" id="help-train">打开互动训练</button>
+          <button class="btn ghost" id="help-map">编辑按键映射</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-layer" id="preread-modal" hidden>
+      <div class="preread-card">
+        <div class="preread-head"><span class="eyebrow">DEVICE HANDSHAKE</span><b id="preread-status">正在读取</b></div>
+        <div class="preread-body">
+          <div class="preread-pad" id="preread-pad"></div>
+          <div class="preread-info">
+            <h3 id="preread-name">检测控制器</h3>
+            <p id="preread-desc">读取标准映射、轴数量与模拟扳机能力…</p>
+            <div class="preread-lines" id="preread-lines"></div>
+          </div>
+        </div>
+        <div class="preread-bar"><i id="preread-fill"></i></div>
+        <div class="preread-foot"><span id="preread-plan">等待布局数据</span><button class="btn ghost sm" id="preread-close">关闭</button></div>
+      </div>
+    </div>
+
+    <div class="modal-layer emergency" id="estop-modal" hidden>
+      <div class="estop-card">
+        <div class="estop-stripe"></div>
+        <span class="eyebrow">MOTION LATCHED / 运动锁止</span>
+        <h2>急停已触发</h2>
+        <p>目标速度已清零，机械臂保持当前姿态。检查现场后长按下方按钮 1.5 秒解除软件锁。</p>
+        <div class="estop-hold" id="estop-hold"><i id="estop-hold-fill"></i><span>长按解除</span></div>
+        <small>软件急停不替代物理急停。真实控制时请优先拍下物理急停。</small>
+      </div>
+    </div>
+
+    <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+    <div class="boot-layer" id="boot-layer">
+      <div class="boot-mark">V7</div>
+      <div class="boot-copy">
+        <span>AGX / NERO MANIPULATOR OS</span>
+        <b>VECTOR-7</b>
+        <em>REMOTE OPERATIONS CONSOLE</em>
+      </div>
+      <div class="boot-lines">
+        <span>总线自检 <i>OK</i></span>
+        <span>姿态缓存 <i>OK</i></span>
+        <span>输入矩阵 <i>READY</i></span>
+      </div>
+      <div class="boot-bar"><i></i></div>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

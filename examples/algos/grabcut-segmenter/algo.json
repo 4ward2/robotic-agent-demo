@@ -1,0 +1,19 @@
+{
+  "format": "robot-agent-algo/1",
+  "id": "grabcut-segmenter",
+  "name": "GrabCut Segmenter",
+  "kind": "builtin",
+  "vendor": "robot-agent-demo",
+  "version": "1.0.0",
+  "license": "MIT",
+  "summary": {
+    "zh": "框提示的 GrabCut 分割，输出 uint8 掩码",
+    "en": "Box-prompted GrabCut segmentation producing a uint8 mask"
+  },
+  "tags": ["vision", "segmentation"],
+  "requires": ["cv2"],
+  "weights": null,
+  "entrypoint": "robot_agent/vision/segmenter.py",
+  "runtime": "ready",
+  "icon": "icon.svg"
+}

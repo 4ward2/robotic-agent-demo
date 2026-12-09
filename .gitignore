@@ -1,0 +1,49 @@
+# Python
+.venv*/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+!integrations/ui/dist/
+
+# Rust
+apps/bevy_teleop/target/
+
+# .NET
+apps/camera_client_csharp/bin/
+apps/camera_client_csharp/obj/
+
+# Runtime data (written under RA_DATA_DIR, but never commit stray copies)
+logs/
+*.log
+*.jsonl
+captures/
+memory/
+*.sqlite
+*.db
+
+# Model weights and vendor binaries
+models/**/*
+!models/README.md
+!models/.gitignore
+*.pt
+*.safetensors
+*.onnx
+*.dll
+*.so
+*.exe
+
+# Secrets
+.env
+*.pem
+*.key
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

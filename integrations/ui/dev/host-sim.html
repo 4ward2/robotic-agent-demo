@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCP Apps host simulator — robot-agent-panel</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --page-bg: #f9f9f9;
+    --page-fg: #1a1c1f;
+    --page-muted: #6b6b6b;
+    --page-border: rgb(0 0 0 / 10%);
+    --frame-bg: #ffffff;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 13px;
+  }
+  html[data-theme="dark"] {
+    --page-bg: #000000;
+    --page-fg: #dfdfdf;
+    --page-muted: #9f9f9f;
+    --page-border: rgb(255 255 255 / 12%);
+    --frame-bg: #181818;
+  }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--page-bg);
+    color: var(--page-fg);
+    line-height: 1.5;
+  }
+  header {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--page-border);
+  }
+  h1 { margin: 0; font-size: 14px; font-weight: 600; }
+  header span { color: var(--page-muted); font-size: 12px; }
+  main { padding: 18px; display: flex; flex-direction: column; gap: 14px; max-width: 980px; }
+  .host-card {
+    border: 1px solid var(--page-border);
+    border-radius: 16px;
+    background: var(--frame-bg);
+    box-shadow: 0 4px 16px 0 rgb(0 0 0 / 5%);
+    overflow: hidden;
+  }
+  .host-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--page-border);
+    color: var(--page-muted);
+    font-size: 12px;
+  }
+  .host-head b { color: var(--page-fg); font-weight: 500; }
+  .host-head code { font-family: ui-monospace, "SF Mono", menlo, consolas, monospace; }
+  iframe { display: block; width: 100%; border: 0; background: var(--frame-bg); }
+  pre {
+    margin: 0;
+    max-height: 190px;
+    overflow: auto;
+    padding: 10px 14px;
+    border-top: 1px solid var(--page-border);
+    color: var(--page-muted);
+    font-family: ui-monospace, "SF Mono", menlo, consolas, monospace;
+    font-size: 11px;
+    white-space: pre-wrap;
+  }
+  footer { padding: 0 18px 18px; color: var(--page-muted); font-size: 12px; }
+  a { color: inherit; }
+</style>
+</head>
+<body>
+<header>
+  <h1>MCP Apps host simulator</h1>
+  <span id="summary">ui/initialize handshake</span>
+</header>
+<main>
+  <div class="host-card">
+    <div class="host-head">
+      <b>robot-agent-panel</b>
+      <code id="host-label">host</code>
+      <span id="theme-label"></span>
+      <span id="card-label"></span>
+    </div>
+    <iframe id="panel" title="robot agent panel"></iframe>
+    <pre id="log" aria-live="polite">waiting for ui/initialize…</pre>
+  </div>
+</main>
+<footer>
+  Query: <code>?host=codex|mcp&amp;theme=light|dark&amp;api=http://127.0.0.1:8080&amp;card=play|say|blocks|state|look|stop|estop</code>
+  — the host answers <code>tools/call</code> by forwarding to the robot console HTTP API.
+</footer>
+<script src="./host-sim.js"></script>
+</body>
+</html>

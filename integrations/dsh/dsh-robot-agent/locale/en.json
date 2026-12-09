@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Robot Agent / 机械臂 Agent",
+    "description": "Robot arm status, camera, motions and safety controls through the Robot Agent console. / 通过 Robot Agent 控制台查看机械臂状态、相机与动作，并提供安全控制。"
+  }
+}

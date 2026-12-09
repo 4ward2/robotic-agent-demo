@@ -1,0 +1,194 @@
+/* ============================================================
+   VECTOR-7 / theme tokens
+   Industrial mech console. All colors have a job.
+   ============================================================ */
+:root {
+  --bg-0: #04080a;
+  --bg-1: #070d10;
+  --bg-2: #0a1216;
+  --bg-3: #0e181d;
+  --panel: rgba(8, 15, 18, 0.92);
+  --panel-solid: #0a1216;
+  --panel-raised: #0d181d;
+  --line: #1b2e34;
+  --line-soft: rgba(92, 131, 141, 0.16);
+  --line-hot: #31515a;
+  --text: #dbe7e9;
+  --text-soft: #a9bcc0;
+  --muted: #6f858c;
+  --dim: #43565c;
+  --amber: #ffb01f;
+  --amber-soft: #ffd166;
+  --amber-dark: #b97800;
+  --amber-wash: rgba(255, 176, 31, 0.1);
+  --cyan: #4fe3ff;
+  --cyan-soft: #9bf1ff;
+  --cyan-wash: rgba(79, 227, 255, 0.1);
+  --lime: #b6f34b;
+  --lime-wash: rgba(182, 243, 75, 0.1);
+  --red: #ff5148;
+  --red-soft: #ff8f89;
+  --red-wash: rgba(255, 81, 72, 0.12);
+  --blue: #5d8dff;
+  --violet: #b88cff;
+  --font-display: "Bahnschrift", "DIN Alternate", "Arial Narrow", "Microsoft YaHei UI", sans-serif;
+  --font-ui: "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+  --font-mono: "Cascadia Mono", "Consolas", "SFMono-Regular", monospace;
+  --cut: 10px;
+  --hud-edge: 18px;
+  --topbar-h: 68px;
+  --dock-h: 74px;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: var(--bg-0);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  user-select: none;
+  overscroll-behavior: none;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  border: 0;
+  background: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+button:focus-visible,
+input:focus-visible,
+[tabindex]:focus-visible {
+  outline: 1px solid var(--amber);
+  outline-offset: 3px;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+svg {
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}
+
+.svg-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+::selection {
+  color: #081013;
+  background: var(--amber);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #22383f;
+  border: 2px solid var(--panel-solid);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #35535c;
+}
+
+.eyebrow {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.num,
+b.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 19px;
+  padding: 0 5px;
+  border: 1px solid var(--line-hot);
+  border-bottom-color: #43646d;
+  background: rgba(255, 255, 255, 0.035);
+  color: var(--text-soft);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.04em;
+}
+
+.hidden {
+  display: none !important;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

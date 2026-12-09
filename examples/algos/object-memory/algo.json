@@ -1,0 +1,23 @@
+{
+  "format": "robot-agent-algo/1",
+  "id": "object-memory",
+  "name": "Object Memory",
+  "kind": "builtin",
+  "vendor": "robot-agent-demo",
+  "version": "1.0.0",
+  "license": "MIT",
+  "summary": {
+    "zh": "免训练物体记忆：DINOv3 特征 + ORB 校验 + 背景负样本",
+    "en": "Training-free object memory: DINOv3 features + ORB verification + background negatives"
+  },
+  "tags": ["vision", "memory", "object-memory", "features"],
+  "requires": ["torch", "transformers", "cv2"],
+  "weights": {
+    "path": "dinov3-vits16",
+    "size_mb": 82,
+    "source": "https://huggingface.co/facebook/dinov3-vits16-pretrain-lvd1689m"
+  },
+  "entrypoint": "robot_agent/vision/memory.py",
+  "runtime": "ready",
+  "icon": "icon.svg"
+}

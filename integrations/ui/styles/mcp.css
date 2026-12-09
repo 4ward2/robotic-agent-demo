@@ -1,0 +1,55 @@
+/* Generic MCP Apps host skin.
+ *
+ * Same mapping as the Codex skin (the standard --color-* / --font-* /
+ * --border-radius-* / --shadow-* variables), but with neutral fallbacks for a
+ * host that does not pass Codex's palette.
+ */
+
+[data-ra-skin="mcp"] {
+  --ra-bg: var(--color-background-primary, #ffffff);
+  --ra-surface: var(--color-background-primary, #ffffff);
+  --ra-surface-2: var(--color-background-tertiary, #f4f4f5);
+  --ra-text: var(--color-text-primary, #18181b);
+  --ra-text-2: var(--color-text-secondary, #52525b);
+  --ra-text-3: var(--color-text-tertiary, #71717a);
+  --ra-border: var(--color-border-primary, rgb(0 0 0 / 10%));
+  --ra-border-strong: var(--color-border-secondary, rgb(0 0 0 / 16%));
+  --ra-accent: var(--color-ring-primary, #2563eb);
+  --ra-ring: var(--color-ring-primary, #2563eb);
+  --ra-success: var(--color-text-success, #16a34a);
+  --ra-warning: var(--color-text-warning, #d97706);
+  --ra-danger: var(--color-text-danger, #dc2626);
+  --ra-danger-bg: var(--color-background-danger, rgb(220 38 38 / 10%));
+
+  --ra-radius-sm: var(--border-radius-sm, 6px);
+  --ra-radius-md: var(--border-radius-md, 8px);
+  --ra-radius-lg: var(--border-radius-lg, 10px);
+  --ra-radius-xl: 16px;
+
+  --ra-font-sans: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+  --ra-font-mono: var(--font-mono, ui-monospace, "SFMono-Regular", "SF Mono", menlo, consolas, monospace);
+
+  --ra-text-xs: var(--font-text-xs-size, 11px);
+  --ra-text-sm: var(--font-text-sm-size, 12px);
+  --ra-text-base: var(--font-text-md-size, 14px);
+
+  --ra-shadow-card: var(--shadow-card, 0 1px 2px 0 rgb(0 0 0 / 6%));
+}
+
+[data-ra-skin="mcp"][data-theme="dark"] {
+  --ra-bg: var(--color-background-primary, #1b1b1f);
+  --ra-surface: var(--color-background-primary, #232327);
+  --ra-surface-2: var(--color-background-tertiary, #2a2a2f);
+  --ra-text: var(--color-text-primary, #e8e8ea);
+  --ra-text-2: var(--color-text-secondary, #a1a1aa);
+  --ra-text-3: var(--color-text-tertiary, #7c7c86);
+  --ra-border: var(--color-border-primary, rgb(255 255 255 / 10%));
+  --ra-border-strong: var(--color-border-secondary, rgb(255 255 255 / 18%));
+  --ra-accent: var(--color-ring-primary, #93c5fd);
+  --ra-ring: var(--color-ring-primary, #93c5fd);
+  --ra-success: var(--color-text-success, #4ade80);
+  --ra-warning: var(--color-text-warning, #fbbf24);
+  --ra-danger: var(--color-text-danger, #f87171);
+  --ra-danger-bg: var(--color-background-danger, rgb(248 113 113 / 14%));
+  --ra-shadow-card: var(--shadow-card, 0 1px 2px 0 rgb(0 0 0 / 40%));
+}

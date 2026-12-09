@@ -1,0 +1,161 @@
+[
+  {
+    "arm": "nero",
+    "glb": "integrations\\ui\\assets\\arms\\nero.glb",
+    "glb_bytes": 2898284,
+    "glb_mb": 2.764,
+    "total_faces": 59998,
+    "joints": [
+      "joint1",
+      "joint2",
+      "joint3",
+      "joint4",
+      "joint5",
+      "joint6",
+      "joint7"
+    ],
+    "joint_names_found": [
+      "joint1",
+      "joint2",
+      "joint3",
+      "joint4",
+      "joint5",
+      "joint6",
+      "joint7"
+    ],
+    "links": [
+      {
+        "name": "base_link",
+        "faces": 3208,
+        "verts": 4731,
+        "atlas": 512,
+        "role": "joint"
+      },
+      {
+        "name": "link1",
+        "faces": 3798,
+        "verts": 6277,
+        "atlas": 512,
+        "role": "joint"
+      },
+      {
+        "name": "link2",
+        "faces": 11991,
+        "verts": 13976,
+        "atlas": 1024,
+        "role": "shell"
+      },
+      {
+        "name": "link3",
+        "faces": 12464,
+        "verts": 16272,
+        "atlas": 1024,
+        "role": "shell"
+      },
+      {
+        "name": "link4",
+        "faces": 12031,
+        "verts": 14223,
+        "atlas": 1024,
+        "role": "shell"
+      },
+      {
+        "name": "link5",
+        "faces": 12016,
+        "verts": 14656,
+        "atlas": 1024,
+        "role": "shell"
+      },
+      {
+        "name": "link6",
+        "faces": 3110,
+        "verts": 5222,
+        "atlas": 512,
+        "role": "joint"
+      },
+      {
+        "name": "link7",
+        "faces": 1380,
+        "verts": 2145,
+        "atlas": 512,
+        "role": "joint"
+      }
+    ],
+    "preview_ok": true
+  },
+  {
+    "arm": "piper",
+    "glb": "integrations\\ui\\assets\\arms\\piper.glb",
+    "glb_bytes": 1802464,
+    "glb_mb": 1.719,
+    "total_faces": 54312,
+    "joints": [
+      "joint1",
+      "joint2",
+      "joint3",
+      "joint4",
+      "joint5",
+      "joint6"
+    ],
+    "joint_names_found": [
+      "joint1",
+      "joint2",
+      "joint3",
+      "joint4",
+      "joint5",
+      "joint6"
+    ],
+    "links": [
+      {
+        "name": "base_link",
+        "faces": 3226,
+        "verts": 4526,
+        "atlas": 512,
+        "role": "joint"
+      },
+      {
+        "name": "link1",
+        "faces": 2768,
+        "verts": 3672,
+        "atlas": 512,
+        "role": "joint"
+      },
+      {
+        "name": "link2",
+        "faces": 13999,
+        "verts": 18519,
+        "atlas": 1024,
+        "role": "shell"
+      },
+      {
+        "name": "link3",
+        "faces": 13998,
+        "verts": 17926,
+        "atlas": 1024,
+        "role": "shell"
+      },
+      {
+        "name": "link4",
+        "faces": 9697,
+        "verts": 10914,
+        "atlas": 1024,
+        "role": "shell"
+      },
+      {
+        "name": "link5",
+        "faces": 9448,
+        "verts": 10162,
+        "atlas": 1024,
+        "role": "shell"
+      },
+      {
+        "name": "link6",
+        "faces": 1176,
+        "verts": 1193,
+        "atlas": 512,
+        "role": "joint"
+      }
+    ],
+    "preview_ok": true
+  }
+]

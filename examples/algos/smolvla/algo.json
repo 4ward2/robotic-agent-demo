@@ -1,0 +1,19 @@
+{
+  "format": "robot-agent-algo/1",
+  "id": "smolvla",
+  "name": "SmolVLA",
+  "kind": "policy",
+  "vendor": "Hugging Face",
+  "version": "unknown",
+  "license": "see upstream",
+  "summary": {
+    "zh": "视觉-语言-动作策略（SmolVLA），拟经 LeRobot 接入",
+    "en": "Vision-language-action policy (SmolVLA), to be connected via LeRobot"
+  },
+  "tags": ["policy", "vla", "language", "lerobot"],
+  "requires": ["lerobot"],
+  "weights": null,
+  "entrypoint": null,
+  "runtime": "interface-only",
+  "icon": "icon.svg"
+}

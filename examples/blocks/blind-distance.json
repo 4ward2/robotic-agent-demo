@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "blocks": [
+    {"approach": {"waypoint": "pre_grasp"}, "distance_mm": 3, "tolerance_mm": 0.3, "step_mm": 5, "max_steps": 6},
+    {"approach": {"range": "tof_down"}, "distance_mm": 12, "tolerance_mm": 0.3, "step_mm": 5, "max_steps": 6},
+    {"goto": "start"}
+  ]
+}

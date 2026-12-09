@@ -1,0 +1,35 @@
+{
+  "format": "robot-agent-arm/1",
+  "id": "nero",
+  "name": "AgileX NERO",
+  "vendor": "AgileX Robotics",
+  "vendor_zh": "松灵",
+  "version": "1.0.0",
+  "model": "nero",
+  "backend": "nero",
+  "joints": 7,
+  "limits_deg": [
+    [-155.0, 155.0],
+    [-150.0, 100.0],
+    [-158.0, 158.0],
+    [-58.0, 123.0],
+    [-158.0, 158.0],
+    [-42.0, 55.0],
+    [-90.0, 90.0]
+  ],
+  "home_deg": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+  "max_vel_deg_s": [20.0, 20.0, 20.0, 20.0, 30.0, 30.0, 20.0],
+  "gripper": {"max_width_m": 0.10},
+  "cartesian": true,
+  "motions": ["nero-pick-demo", "nero-pick-demo-smooth"],
+  "summary": {
+    "zh": "七轴协作机械臂，支持笛卡尔指令与示教点",
+    "en": "7-DoF arm, Cartesian commands and taught points"
+  },
+  "description": {
+    "zh": "AgileX NERO 七自由度机械臂技能包：关节限位、软限位与安全操作流程。",
+    "en": "AgileX NERO 7-DoF arm skill: joint limits, soft limits and the safe operating workflow."
+  },
+  "icon": "icon.svg",
+  "model3d": "nero.glb"
+}

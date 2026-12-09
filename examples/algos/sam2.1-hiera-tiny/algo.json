@@ -1,0 +1,23 @@
+{
+  "format": "robot-agent-algo/1",
+  "id": "sam2.1-hiera-tiny",
+  "name": "SAM 2.1 Hiera Tiny",
+  "kind": "vision",
+  "vendor": "Meta",
+  "version": "2.1.0",
+  "license": "Apache-2.0",
+  "summary": {
+    "zh": "SAM 2.1 提示式分割（可选，尚未接入运行时）",
+    "en": "SAM 2.1 prompted segmentation (optional, not wired into the runtime)"
+  },
+  "tags": ["vision", "segmentation", "sam"],
+  "requires": ["torch"],
+  "weights": {
+    "path": "sam2.1-hiera-tiny",
+    "size_mb": 149,
+    "source": "https://huggingface.co/facebook/sam2.1-hiera-tiny"
+  },
+  "entrypoint": null,
+  "runtime": "interface-only",
+  "icon": "icon.svg"
+}

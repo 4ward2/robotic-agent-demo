@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <title>机械臂 / Robot arm — Agent 控制台</title>
+  <link rel="stylesheet" href="/static/workbench.css" />
+  <style>
+    html, body { margin: 0; padding: 0; height: 100%; }
+    #wb-root { height: 100vh; }
+    #compact-root { display: none; }
+    .compact-page {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 24px 18px 40px;
+      color: var(--ra-text);
+      font-family: var(--ra-font-sans);
+      font-size: var(--ra-text-base);
+      line-height: 1.5;
+    }
+    .compact-page h1 { margin: 0 0 4px; font-size: 15px; font-weight: 600; }
+    .compact-page .hint { color: var(--ra-text-3); font-family: var(--ra-font-mono); font-size: var(--ra-text-xs); }
+    .compact-page #root {
+      margin-top: 14px;
+      border: 0.5px solid var(--ra-border);
+      border-radius: 16px;
+      background: var(--ra-bg);
+      overflow: hidden;
+    }
+    .compact-page .foot { margin-top: 12px; color: var(--ra-text-3); font-size: var(--ra-text-xs); }
+  </style>
+</head>
+<body>
+  <div id="wb-root"></div>
+  <noscript>
+    <p style="padding: 24px; font-family: Segoe UI, sans-serif;">
+      这个页面需要 JavaScript。 / This page needs JavaScript.
+    </p>
+  </noscript>
+
+  <script src="/static/robot-ui.js"></script>
+  <script src="/static/workbench.js"></script>
+  <script>
+    (function () {
+      var params = new URLSearchParams(location.search)
+      var skin = (params.get('skin') || '').toLowerCase()
+      var compact = params.get('compact') === '1'
+        || ['dsh', 'codex', 'mcp', 'web'].indexOf(skin) >= 0
+
+      if (compact) {
+        // Escape hatch: the compact panel used by the earlier page (and the
+        // DSH skin preview) is still one query parameter away.
+        var link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = '/static/robot-ui.css'
+        document.head.appendChild(link)
+        document.getElementById('wb-root').style.display = 'none'
+        var page = document.createElement('main')
+        page.className = 'compact-page'
+        page.innerHTML = '<h1>机械臂 / Robot arm</h1><span class="hint" id="skin-hint"></span>'
+          + '<div id="root"></div><p class="foot">紧凑面板 / compact panel · '
+          + '<a href="/">工作台 / Workbench</a></p>'
+        document.body.appendChild(page)
+        var host = ['dsh', 'codex', 'mcp', 'web'].indexOf(skin) >= 0 ? skin : 'web'
+        var themeParam = (params.get('theme') || '').toLowerCase()
+        var theme = themeParam === 'light' || themeParam === 'dark'
+          ? themeParam
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+        RobotUI.applySkin(host, theme)
+        document.getElementById('skin-hint').textContent = 'skin: ' + host + ' · theme: ' + theme
+        RobotUI.mountPanel(document.getElementById('root'), {
+          api: RobotUI.httpApi('', { routes: 'api' }),
+          host: host,
+          locale: navigator.language,
+        })
+        return
+      }
+
+      Workbench.boot({
+        mock: params.get('mock') === '1',
+        theme: (params.get('theme') || '').toLowerCase(),
+        view: params.get('view') || '',
+        program: params.get('program') || '',
+      })
+    })()
+  </script>
+</body>
+</html>

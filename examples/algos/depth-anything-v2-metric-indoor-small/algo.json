@@ -1,0 +1,23 @@
+{
+  "format": "robot-agent-algo/1",
+  "id": "depth-anything-v2-metric-indoor-small",
+  "name": "Depth Anything V2 Metric Indoor Small",
+  "kind": "vision",
+  "vendor": "Depth Anything",
+  "version": "2.0.0",
+  "license": "see upstream",
+  "summary": {
+    "zh": "单目米制深度估计（可选，当前未启用）",
+    "en": "Monocular metric depth estimation (optional, not enabled)"
+  },
+  "tags": ["vision", "depth", "metric"],
+  "requires": ["torch", "transformers"],
+  "weights": {
+    "path": "depth-anything-v2-metric-indoor-small",
+    "size_mb": 95,
+    "source": "https://huggingface.co/depth-anything/Depth-Anything-V2-Metric-Indoor-Small"
+  },
+  "entrypoint": "robot_agent/vision/distance.py",
+  "runtime": "interface-only",
+  "icon": "icon.svg"
+}

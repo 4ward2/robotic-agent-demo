@@ -1,0 +1,19 @@
+{
+  "format": "robot-agent-algo/1",
+  "id": "diffusion-policy",
+  "name": "Diffusion Policy",
+  "kind": "policy",
+  "vendor": "Chi et al.",
+  "version": "unknown",
+  "license": "see upstream",
+  "summary": {
+    "zh": "模仿学习策略（Diffusion Policy），拟经 LeRobot 接入",
+    "en": "Imitation-learning policy (Diffusion Policy), to be connected via LeRobot"
+  },
+  "tags": ["policy", "imitation-learning", "diffusion", "lerobot"],
+  "requires": ["lerobot"],
+  "weights": null,
+  "entrypoint": null,
+  "runtime": "interface-only",
+  "icon": "icon.svg"
+}

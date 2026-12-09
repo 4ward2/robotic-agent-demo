@@ -1,0 +1,41 @@
+{
+  "format": "robot-agent-arm/1",
+  "id": "piper",
+  "name": "AgileX Piper",
+  "vendor": "AgileX Robotics",
+  "vendor_zh": "松灵",
+  "version": "1.0.0",
+  "model": "piper",
+  "backend": "piper",
+  "joints": 6,
+  "limits_deg": [
+    [-150.0, 150.0],
+    [0.0, 180.0],
+    [-170.0, 0.0],
+    [-100.0, 100.0],
+    [-70.0, 70.0],
+    [-170.0, 170.0]
+  ],
+  "home_deg": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+  "max_vel_deg_s": [45.0, 45.0, 45.0, 60.0, 60.0, 60.0],
+  "gripper": {"max_width_m": 0.07},
+  "cartesian": false,
+  "motions": [
+    "piper-short-3s",
+    "piper-short-6s",
+    "piper-short-8s",
+    "piper-teleop-36s-a",
+    "piper-teleop-37s-b",
+    "piper-teleop-89s"
+  ],
+  "description": {
+    "zh": "AgileX Piper 六自由度机械臂技能包：关节限位、软限位与安全操作流程。",
+    "en": "AgileX Piper 6-DoF arm skill: joint limits, soft limits and the safe operating workflow."
+  },
+  "summary": {
+    "zh": "六轴轻量机械臂，关节空间回放",
+    "en": "6-DoF lightweight arm, joint-space playback"
+  },
+  "icon": "icon.svg",
+  "model3d": "piper.glb"
+}

@@ -1,0 +1,72 @@
+/* ============================================================
+   VECTOR-7 suite navigation
+   Shared by the agent console, the teleop UI and the vision demo,
+   so moving between apps feels like changing rooms, not products.
+   (robot_agent/vision/web/style.css carries a copy: keep in sync.)
+   ============================================================ */
+.suite-nav {
+  display: flex;
+  align-items: stretch;
+  height: 30px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.015);
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+}
+
+.suite-nav a {
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  color: var(--muted);
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  white-space: nowrap;
+  border-right: 1px solid var(--line);
+  transition: color 150ms var(--ease), background 150ms var(--ease);
+}
+
+.suite-nav a:last-child {
+  border-right: 0;
+}
+
+.suite-nav a:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.suite-nav a.is-active {
+  color: var(--amber);
+  background: var(--amber-wash);
+  box-shadow: inset 0 -2px 0 var(--amber);
+}
+
+.suite-nav a:focus-visible {
+  outline: 1px solid var(--amber);
+  outline-offset: -3px;
+}
+
+/* Compact variant for the teleop topbar: must fit between the brand block
+   and the absolutely centred .mode-nav at a 1280px viewport. */
+.suite-nav.is-compact {
+  height: 26px;
+  flex: 0 0 auto;
+}
+
+.suite-nav.is-compact a {
+  padding: 0 9px;
+  font-size: 11px;
+}
+
+.topbar .brand-block {
+  min-width: 0;
+}
+
+/* The game UI already collapses at 1120px; hide the nav first. */
+@media (max-width: 1179px) {
+  .suite-nav.is-compact {
+    display: none;
+  }
+}

@@ -1,0 +1,6 @@
+# Dev-only mesh pipeline for tools/arm_models/build_arm_models.py
+# (numpy/scipy/pillow come from the project / camera extras; listed for completeness)
+trimesh>=4.0
+xatlas>=0.0.9
+fast-simplification>=0.1.7
+pillow>=10

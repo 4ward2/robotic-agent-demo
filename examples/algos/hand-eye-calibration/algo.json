@@ -1,0 +1,19 @@
+{
+  "format": "robot-agent-algo/1",
+  "id": "hand-eye-calibration",
+  "name": "Hand-Eye Calibration",
+  "kind": "builtin",
+  "vendor": "robot-agent-demo",
+  "version": "1.0.0",
+  "license": "MIT",
+  "summary": {
+    "zh": "眼在手上手眼标定（ArUco + cv2.calibrateHandEye）",
+    "en": "Eye-in-hand calibration (ArUco + cv2.calibrateHandEye)"
+  },
+  "tags": ["calibration", "vision", "camera"],
+  "requires": ["cv2"],
+  "weights": null,
+  "entrypoint": "tools/camera_gripper_calibrate.py",
+  "runtime": "ready",
+  "icon": "icon.svg"
+}

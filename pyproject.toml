@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "robot-agent-demo"
+version = "0.1.0"
+description = "LLM agent demo for a 7-DoF arm (AgileX NERO / Piper) with an Orbbec depth camera, MCP tools and a hardware-free simulator"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.24",
+  "scipy>=1.10",
+]
+
+[project.optional-dependencies]
+# MCP servers for LLM agents (Claude Code, OpenCode, ...)
+mcp = ["mcp>=2.0,<3"]
+# Orbbec camera service, preview and calibration tools
+camera = ["opencv-python>=4.8", "pillow>=10"]
+# Training-free object memory web demo (GPU optional)
+vision = [
+  "opencv-contrib-python>=4.8",
+  "fastapi>=0.110",
+  "uvicorn>=0.29",
+  "torch>=2.2",
+  "torchvision>=0.17",
+  "transformers>=4.45",
+  "ultralytics>=8.3",
+]
+# Real hardware over CAN (AgileX official SDK)
+hardware = ["pyAgxArm", "python-can>=4.3"]
+# Gamepad teleop apps
+teleop = ["pygame>=2.5"]
+dev = ["pytest>=8"]
+
+[project.scripts]
+ra-armd = "robot_agent.broker.armd:main"
+ra-arm = "robot_agent.broker.client:main"
+ra-agent = "robot_agent.agent.cli:main"
+ra-camera = "robot_agent.camera.capture_service:main"
+ra-camera-replay = "robot_agent.camera.replay_service:main"
+ra-mcp-arm = "robot_agent.mcp.arm_server:main"
+ra-mcp-camera = "robot_agent.mcp.camera_server:main"
+ra-console = "robot_agent.console.server:main"
+
+[tool.setuptools.packages.find]
+include = ["robot_agent*"]
+
+[tool.setuptools.package-data]
+"robot_agent.vision" = ["web/*"]
+"robot_agent.console" = ["web/*"]
+"robot_agent.mcp" = ["ui/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

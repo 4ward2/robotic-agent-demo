@@ -1,0 +1,803 @@
+/* Robot UI — structure and layout.
+ *
+ * This file references only the --ra-* semantic variables.  Skins
+ * (codex.css, dsh.css, mcp.css, web.css) supply their values under
+ * [data-ra-skin="…"], so the same markup looks native in every host.
+ */
+
+.ra-panel,
+.ra-card {
+  box-sizing: border-box;
+}
+
+.ra-panel *,
+.ra-card * {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* -- panel shell ------------------------------------------------------------- */
+.ra-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: 12px;
+  color: var(--ra-text);
+  background: var(--ra-bg);
+  font-family: var(--ra-font-sans);
+  font-size: var(--ra-text-base);
+  line-height: 1.5;
+}
+
+/* -- status line ------------------------------------------------------------- */
+.ra-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 0.5px solid var(--ra-border);
+  border-radius: var(--ra-radius-md);
+  background: var(--ra-surface);
+}
+
+.ra-dot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ra-text-3);
+}
+
+.ra-status[data-state="ready"] .ra-dot { background: var(--ra-success); }
+.ra-status[data-state="dry"] .ra-dot { background: var(--ra-warning); }
+.ra-status[data-state="stopped"] .ra-dot { background: var(--ra-danger); }
+.ra-status[data-state="estop"] .ra-dot { background: var(--ra-danger); }
+.ra-status[data-state="offline"] .ra-dot { background: var(--ra-text-3); }
+
+.ra-status-label {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ra-meta {
+  margin-left: auto;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ra-text-3);
+  font-size: var(--ra-text-sm);
+  font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* -- buttons ----------------------------------------------------------------- */
+.ra-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ra-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 4px 10px;
+  border: 0.5px solid var(--ra-border-strong);
+  border-radius: var(--ra-radius-lg);
+  background: var(--ra-surface);
+  color: var(--ra-text);
+  font: inherit;
+  font-size: var(--ra-text-sm);
+  line-height: 1.35;
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease;
+}
+
+.ra-btn:hover {
+  background: color-mix(in oklab, var(--ra-text) 6%, var(--ra-surface));
+}
+
+.ra-btn:focus-visible {
+  outline: 2px solid var(--ra-ring);
+  outline-offset: 2px;
+}
+
+.ra-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.ra-btn-primary {
+  border-color: transparent;
+  background: var(--ra-text);
+  color: var(--ra-bg);
+  font-weight: 600;
+}
+
+.ra-btn-primary:hover {
+  background: color-mix(in oklab, var(--ra-text) 88%, var(--ra-bg));
+}
+
+.ra-btn-ghost {
+  border-color: transparent;
+  background: transparent;
+  color: var(--ra-text-2);
+}
+
+.ra-btn-ghost:hover {
+  background: color-mix(in oklab, var(--ra-text) 6%, transparent);
+}
+
+.ra-btn-danger {
+  border-color: transparent;
+  background: var(--ra-danger);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.ra-btn-danger:hover {
+  background: color-mix(in oklab, var(--ra-danger) 88%, #000000);
+}
+
+/* -- sections ---------------------------------------------------------------- */
+.ra-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ra-section-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ra-text-2);
+  font-size: var(--ra-text-sm);
+  font-weight: 600;
+  text-transform: none;
+}
+
+/* -- segmented control ------------------------------------------------------- */
+.ra-segmented {
+  display: inline-flex;
+  gap: 2px;
+  margin-left: auto;
+  padding: 2px;
+  border-radius: var(--ra-radius-md);
+  background: color-mix(in oklab, var(--ra-text) 5%, transparent);
+}
+
+.ra-seg {
+  appearance: none;
+  padding: 2px 8px;
+  border: 0;
+  border-radius: var(--ra-radius-sm);
+  background: transparent;
+  color: var(--ra-text-2);
+  font: inherit;
+  font-size: var(--ra-text-xs);
+  line-height: 1.5;
+  cursor: pointer;
+  text-transform: none;
+}
+
+.ra-seg[aria-pressed="true"] {
+  background: color-mix(in oklab, var(--ra-text) 5%, var(--ra-surface));
+  color: var(--ra-text);
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 10%);
+}
+
+.ra-seg:focus-visible {
+  outline: 2px solid var(--ra-ring);
+  outline-offset: 1px;
+}
+
+/* -- camera ------------------------------------------------------------------ */
+.ra-frame {
+  min-height: 0;
+  overflow: hidden;
+  border-radius: var(--ra-radius-md);
+  background: var(--ra-surface-2);
+}
+
+.ra-cam {
+  display: block;
+  width: 100%;
+  max-height: 220px;
+  object-fit: contain;
+  border-radius: var(--ra-radius-md);
+  background: var(--ra-surface-2);
+}
+
+.ra-hint {
+  padding: 18px 10px;
+  border: 0.5px dashed var(--ra-border-strong);
+  border-radius: var(--ra-radius-md);
+  color: var(--ra-text-3);
+  font-size: var(--ra-text-sm);
+  text-align: center;
+}
+
+/* -- joints ------------------------------------------------------------------ */
+.ra-joints {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ra-joint {
+  display: grid;
+  grid-template-columns: 26px minmax(48px, 1fr) 66px;
+  align-items: center;
+  gap: 8px;
+}
+
+.ra-joint-name {
+  color: var(--ra-text-2);
+  font-size: var(--ra-text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.ra-track {
+  position: relative;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--ra-surface-2);
+}
+
+.ra-soft {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--ra-text) 10%, transparent);
+}
+
+.ra-out {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 3px;
+  background-image: repeating-linear-gradient(
+    135deg,
+    color-mix(in oklab, var(--ra-danger) 45%, transparent) 0 1px,
+    transparent 1px 4px
+  );
+  opacity: 0.35;
+}
+
+.ra-marker {
+  position: absolute;
+  top: -3px;
+  width: 2px;
+  height: 12px;
+  border-radius: 1px;
+  background: var(--ra-accent);
+  transform: translateX(-1px);
+}
+
+.ra-target {
+  position: absolute;
+  top: -1px;
+  width: 1px;
+  height: 8px;
+  background: var(--ra-warning);
+  transform: translateX(-0.5px);
+}
+
+.ra-value {
+  color: var(--ra-text);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.ra-eef {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 0.5px solid var(--ra-border);
+  border-radius: var(--ra-radius-md);
+  background: var(--ra-surface);
+}
+
+.ra-eef-label {
+  color: var(--ra-text-2);
+  font-size: var(--ra-text-sm);
+}
+
+.ra-eef-value {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+/* -- motions ----------------------------------------------------------------- */
+.ra-motions {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 280px;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+}
+
+.ra-motion {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: var(--ra-radius-sm);
+  background: transparent;
+  color: var(--ra-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ra-motion:hover {
+  background: color-mix(in oklab, var(--ra-text) 5%, transparent);
+}
+
+.ra-motion:focus-visible {
+  outline: 2px solid var(--ra-ring);
+  outline-offset: -2px;
+}
+
+.ra-motion[aria-expanded="true"] {
+  background: color-mix(in oklab, var(--ra-text) 7%, transparent);
+}
+
+.ra-motion-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ra-motion-robot,
+.ra-motion-duration {
+  color: var(--ra-text-3);
+  font-size: var(--ra-text-xs);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ra-motion-row-dim .ra-motion {
+  opacity: 0.55;
+}
+
+.ra-motion-row-dim .ra-motion:hover {
+  opacity: 0.8;
+}
+
+.ra-motion-row-dim .ra-motion-name {
+  font-style: italic;
+}
+
+/* -- arm skills (Extensions-style sidebar) ------------------------------------ */
+.ra-arms {
+  gap: 8px;
+}
+
+.ra-arms-head {
+  justify-content: space-between;
+}
+
+.ra-arms-count {
+  margin-left: auto;
+}
+
+.ra-arms-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.ra-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 26px;
+  padding: 3px 8px;
+  border: 0.5px solid var(--ra-border-strong);
+  border-radius: var(--ra-radius-md);
+  background: var(--ra-surface);
+  color: var(--ra-text);
+  font: inherit;
+  font-size: var(--ra-text-sm);
+}
+
+.ra-input::placeholder {
+  color: var(--ra-text-3);
+}
+
+.ra-input:focus-visible {
+  outline: 2px solid var(--ra-ring);
+  outline-offset: 1px;
+}
+
+.ra-arms-buttons {
+  display: inline-flex;
+  flex: none;
+  gap: 2px;
+}
+
+.ra-iconbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ra-radius-sm);
+  background: transparent;
+  color: var(--ra-text-2);
+  cursor: pointer;
+}
+
+.ra-iconbtn:hover {
+  background: color-mix(in oklab, var(--ra-text) 8%, transparent);
+  color: var(--ra-text);
+}
+
+.ra-iconbtn:focus-visible {
+  outline: 2px solid var(--ra-ring);
+  outline-offset: 1px;
+}
+
+.ra-iconbtn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.ra-arms-error {
+  color: var(--ra-danger);
+}
+
+.ra-arm-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 260px;
+  margin: 0;
+  padding: 2px;
+  border-radius: var(--ra-radius-lg);
+  list-style: none;
+  overflow: auto;
+}
+
+.ra-arm-list:focus-visible {
+  outline: 2px solid var(--ra-ring);
+  outline-offset: 1px;
+}
+
+.ra-arm-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px;
+  border-radius: var(--ra-radius-md);
+  cursor: default;
+}
+
+.ra-arm-row:hover {
+  background: color-mix(in oklab, var(--ra-text) 5%, transparent);
+}
+
+.ra-arm-row:focus-visible {
+  outline: 2px solid var(--ra-ring);
+  outline-offset: -2px;
+}
+
+.ra-arm-icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  overflow: hidden;
+  border-radius: 7px;
+  background: var(--ra-surface-2);
+  color: var(--ra-text-2);
+}
+
+.ra-arm-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.ra-arm-icon-glyph .ra-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.ra-arm-main {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.ra-arm-name {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ra-arm-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.ra-pill {
+  padding: 0 6px;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--ra-text) 6%, transparent);
+  color: var(--ra-text-2);
+  font-size: var(--ra-text-xs);
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.ra-pill-imported {
+  background: color-mix(in oklab, var(--ra-accent) 14%, transparent);
+  color: var(--ra-accent);
+}
+
+.ra-arm-summary {
+  overflow: hidden;
+  color: var(--ra-text-3);
+  font-size: var(--ra-text-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ra-arm-check {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin: 0 0 0 auto;
+  accent-color: var(--ra-accent);
+  cursor: pointer;
+}
+
+.ra-arm-remove {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ra-radius-sm);
+  background: transparent;
+  color: var(--ra-text-3);
+  font: inherit;
+  font-size: 15px;
+  line-height: 18px;
+  cursor: pointer;
+}
+
+.ra-arm-remove:hover {
+  background: var(--ra-danger-bg);
+  color: var(--ra-danger);
+}
+
+.ra-arm-remove:focus-visible {
+  outline: 2px solid var(--ra-ring);
+  outline-offset: 1px;
+}
+
+.ra-arm-confirm {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 2px 0 4px;
+  padding: 6px 8px;
+  border-radius: var(--ra-radius-md);
+  background: var(--ra-danger-bg);
+  color: var(--ra-danger);
+  font-size: var(--ra-text-sm);
+  list-style: none;
+}
+
+.ra-arm-confirm-text {
+  flex: 1 1 auto;
+}
+
+.ra-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 4px 0 6px 6px;
+  padding: 10px 12px;
+  border: 0.5px solid var(--ra-border);
+  border-radius: var(--ra-radius-lg);
+  background: var(--ra-surface);
+}
+
+.ra-preview-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--ra-text-2);
+  font-size: var(--ra-text-sm);
+}
+
+.ra-confirm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: var(--ra-radius-md);
+  background: var(--ra-danger-bg);
+  color: var(--ra-danger);
+  font-size: var(--ra-text-sm);
+}
+
+.ra-confirm-text {
+  flex: 1 1 100%;
+}
+
+.ra-note {
+  color: var(--ra-text-2);
+  font-size: var(--ra-text-sm);
+  overflow-wrap: anywhere;
+}
+
+.ra-note[data-tone="success"] { color: var(--ra-success); }
+.ra-note[data-tone="warning"] { color: var(--ra-warning); }
+.ra-note[data-tone="danger"] { color: var(--ra-danger); }
+
+/* -- facts and lists --------------------------------------------------------- */
+.ra-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  color: var(--ra-text-2);
+  font-size: var(--ra-text-sm);
+}
+
+.ra-fact {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.ra-fact-value {
+  color: var(--ra-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.ra-list-block {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ra-list-title {
+  color: var(--ra-text-2);
+  font-size: var(--ra-text-xs);
+  font-weight: 600;
+}
+
+.ra-list {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--ra-text-2);
+  font-size: var(--ra-text-sm);
+}
+
+/* -- tool cards -------------------------------------------------------------- */
+.ra-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 0.5px solid var(--ra-border);
+  border-radius: var(--ra-radius-xl);
+  background: var(--ra-surface);
+  box-shadow: var(--ra-shadow-card);
+  color: var(--ra-text);
+  font-family: var(--ra-font-sans);
+  font-size: var(--ra-text-base);
+  line-height: 1.5;
+}
+
+.ra-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ra-icon {
+  flex: none;
+  color: var(--ra-text-2);
+}
+
+.ra-kind {
+  color: var(--ra-text-3);
+  font-size: var(--ra-text-sm);
+  white-space: nowrap;
+}
+
+.ra-title {
+  overflow-wrap: anywhere;
+  font-weight: 500;
+}
+
+.ra-chip {
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--ra-text) 6%, transparent);
+  color: var(--ra-text-2);
+  font-size: var(--ra-text-xs);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ra-badge {
+  margin-left: auto;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--ra-text) 6%, transparent);
+  color: var(--ra-text-2);
+  font-size: var(--ra-text-xs);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ra-badge[data-status="executed"] { color: var(--ra-success); }
+.ra-badge[data-status="preview"] { color: var(--ra-text-2); }
+.ra-badge[data-status="declined"] { color: var(--ra-warning); }
+.ra-badge[data-status="failed"] { color: var(--ra-danger); }
+.ra-badge[data-status="running"] { color: var(--ra-accent); }
+
+.ra-card-image {
+  display: block;
+  width: 100%;
+  max-height: 220px;
+  object-fit: contain;
+  border-radius: var(--ra-radius-md);
+  background: var(--ra-surface-2);
+}
+
+.ra-card-muted {
+  color: var(--ra-text-3);
+  font-size: var(--ra-text-sm);
+}
+
+.ra-error {
+  margin: 0;
+  color: var(--ra-danger);
+  font-size: var(--ra-text-sm);
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ra-btn,
+  .ra-motion {
+    transition: none;
+  }
+}

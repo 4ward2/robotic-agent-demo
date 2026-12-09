@@ -1,0 +1,23 @@
+{
+  "mcpServers": {
+    "robot-agent": {
+      "command": "python",
+      "args": ["-m", "robot_agent.mcp.arm_server"],
+      "env": {
+        "RA_BROKER_HOST": "127.0.0.1"
+      },
+      "startup_timeout_sec": 30,
+      "tool_timeout_sec": 600,
+      "default_tools_approval_mode": "approve",
+      "tools": {
+        "arm_say": { "approval_mode": "prompt" },
+        "arm_play_motion": { "approval_mode": "prompt" },
+        "arm_run_blocks": { "approval_mode": "prompt" },
+        "arm_move_joints": { "approval_mode": "prompt" },
+        "arm_home": { "approval_mode": "prompt" },
+        "arm_gripper": { "approval_mode": "prompt" },
+        "arm_import_skill": { "approval_mode": "prompt" }
+      }
+    }
+  }
+}
